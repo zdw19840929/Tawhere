@@ -1,0 +1,128 @@
+:root {
+      color-scheme: light dark;
+      --paper: #fffdfa;
+      --ink: #23221f;
+      --body: #46423e;
+      --rule: #e7e1d9;
+      --link: #934407;
+      --wash: #fae9d6;
+      --highlight: #f1ad5d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171614;
+        --ink: #fff8ee;
+        --body: #d6d0c8;
+        --rule: #3d3832;
+        --link: #ffbc7e;
+        --wash: #412d1d;
+        --highlight: #cf853f;
+      }
+    }
+    [hidden] { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 100%/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      -webkit-text-size-adjust: 100%;
+    }
+    main { max-width: 71rem; margin: auto; padding: 0 clamp(1rem, 5vw, 4rem); }
+    article { padding-block: clamp(1.15rem, 3.5vw, 2rem) 5rem; }
+    header, .brand, .languages, .links, .links a, .other {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    header {
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1.3rem;
+    }
+    .brand { gap: .75rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -.03em; }
+    .brand::before {
+      content: "6.0";
+      color: var(--link);
+      background: var(--wash);
+      font-size: 1rem;
+      padding: .35rem .65rem;
+      border-radius: .7rem;
+    }
+    a { color: var(--link); text-decoration-thickness: .075em; text-underline-offset: .22em; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: .35rem; }
+    .languages { gap: .15rem; font-size: .92rem; }
+    .languages a {
+      color: var(--body);
+      text-decoration: none;
+      padding: .7rem clamp(.45rem, 1.7vw, .9rem);
+      border-radius: 2rem;
+    }
+    .languages a:hover { background-color: var(--rule); }
+    .languages a[aria-current] { color: var(--link); background: var(--wash); font-weight: 650; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      column-gap: clamp(1.5rem, 6vw, 5rem);
+      margin-top: clamp(2rem, 6vw, 4.75rem);
+    }
+    .heading { align-self: start; }
+    @media (min-width: 52rem) and (min-height: 28rem) { .heading { position: sticky; top: 2rem; } }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.16;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    .other {
+      width: fit-content;
+      gap: .5rem;
+      min-height: 2.75rem;
+      margin-top: .8rem;
+      font-weight: 550;
+      text-decoration: none;
+    }
+    section + section { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 2rem; }
+    h2 { font-size: 1.32rem; line-height: 1.4; letter-spacing: -.018em; text-wrap: balance; }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: .47rem;
+      height: .47rem;
+      background: var(--highlight);
+      border-radius: 50%;
+      margin: 0 .62rem .2em 0;
+    }
+    p { margin-top: .75rem; font-size: 1.055rem; line-height: 1.78; color: var(--body); }
+    .links { gap: .25rem 1.75rem; margin-top: 1.2rem; }
+    .links a { min-height: 2.75rem; }
+    .email {
+      max-width: 100%;
+      padding: .62rem 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--wash);
+      border-radius: .9rem;
+    }
+    @media (max-width: 51.999rem) {
+      main { max-width: 42rem; }
+      .layout { display: block; }
+      .heading { margin-bottom: 1.6rem; }
+      .other { margin-top: .3rem; }
+      section + section { margin-top: 1.5rem; padding-top: 1.5rem; }
+    }
+    @media (max-width: 33rem) {
+      header { gap: .8rem; padding-bottom: .85rem; }
+      .languages { width: 100%; justify-content: space-between; font-size: .875rem; }
+      .languages a { padding-inline: .5rem; }
+    }
+    @media print {
+      .languages, .other { display: none; }
+      .layout { display: block; }
+      .heading { position: static; margin-bottom: 2rem; }
+      section { break-inside: avoid; }
+    }
